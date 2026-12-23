@@ -179,6 +179,20 @@
         <div class="loader-text">Loading Memories</div>
     </div>
 
+
+    <audio id="background-music" src="./background-music.mp3" autoplay loop preload="auto"></audio>
+    <script>
+        // Browsers may block autoplay with sound until the first user interaction.
+        (() => {
+            const music = document.getElementById('background-music');
+            music.volume = 0.65;
+            const startMusic = () => music.play().catch(() => {});
+            startMusic();
+            document.addEventListener('pointerdown', startMusic, { once: true });
+            document.addEventListener('keydown', startMusic, { once: true });
+        })();
+    </script>
+
     <div id="canvas-container"></div>
 
     <div id="ui-layer">
